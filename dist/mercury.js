@@ -6138,6 +6138,79 @@ var WwwCbcCaExtractor = {
   }
 };
 
+/* eslint-disable no-plusplus */
+var WwwMediapartFrExtractor = {
+  domain: 'www.mediapart.fr',
+  title: {
+    selectors: [// enter title selectors
+    ['meta[name="og:title"]', 'value']]
+  },
+  author: {
+    selectors: [// enter author selectors
+    ]
+  },
+  date_published: {
+    selectors: [// enter selectors
+    ['meta[name="og:article:published_time"]', 'value']]
+  },
+  dek: {
+    selectors: [// enter selectors
+    ]
+  },
+  lead_image_url: {
+    selectors: [// enter selectors
+    ['meta[name="og:image"]', 'value']]
+  },
+  content: {
+    selectors: [// enter content selectors
+    'div.news__body__center__article'],
+    // Is there anything in the content you selected that needs transformed
+    // before it's consumable content? E.g., unusual lazy loaded images
+    transforms: {
+      'figure': function figure($node) {
+        var $children = $node.children();
+        var img;
+        var fig;
+
+        for (var i = 0; i < $children.length; i++) {
+          var $child = $children.get(i);
+
+          if ($child.attribs && $child.attribs.class && $child.attribs.class.includes('media-container')) {
+            var $mediaContainerChildren = $child.children;
+
+            for (var j = 0; j < $mediaContainerChildren.length; j++) {
+              var $c = $mediaContainerChildren[j];
+
+              if ($c.tagName === "img") {
+                img = $c;
+              }
+            }
+          }
+
+          if ($child.tagName === "figcaption") {
+            fig = $child;
+          }
+        } // Clear the figure's content
+
+
+        $node.empty(); // Re-append the image and legend if they exist
+
+        if (img) {
+          $node.append(img);
+
+          if (fig) {
+            $node.append(fig);
+          }
+        }
+      }
+    },
+    // Is there anything that is in the result that shouldn't be?
+    // The clean selectors will remove anything that matches from
+    // the result
+    clean: ['span.screen-reader-only', 'aside.read-also']
+  }
+};
+
 
 
 var CustomExtractors = /*#__PURE__*/Object.freeze({
@@ -6283,7 +6356,8 @@ var CustomExtractors = /*#__PURE__*/Object.freeze({
   SpektrumExtractor: SpektrumExtractor,
   PostlightComExtractor: PostlightComExtractor,
   WwwInvestmentexecutiveComExtractor: WwwInvestmentexecutiveComExtractor,
-  WwwCbcCaExtractor: WwwCbcCaExtractor
+  WwwCbcCaExtractor: WwwCbcCaExtractor,
+  WwwMediapartFrExtractor: WwwMediapartFrExtractor
 });
 
 var Extractors = _Object$keys(CustomExtractors).reduce(function (acc, key) {
@@ -7846,6 +7920,12 @@ var RootExtractor = {
       };
     }
 
+    var extendedResults = {};
+
+    if (extractor.extend) {
+      extendedResults = selectExtendedTypes(extractor.extend, opts);
+    }
+
     var title = extractResult(_objectSpread({}, opts, {
       type: 'title'
     }));
@@ -7893,12 +7973,6 @@ var RootExtractor = {
     },
         url = _ref3.url,
         domain = _ref3.domain;
-
-    var extendedResults = {};
-
-    if (extractor.extend) {
-      extendedResults = selectExtendedTypes(extractor.extend, opts);
-    }
 
     return _objectSpread({
       title: title,
