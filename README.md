@@ -1,5 +1,15 @@
 # Postlight Parser - Extracting content from chaos
 
+# This is a fork for BionicFeed
+
+This is the fork of Postlight for [BionicFeed, a RSS reader app](https://github.com/EnzoVictorin/BionicFeed).
+
+The only difference between upstream is the addition of a custom parser for mediapart.fr
+
+You may open a pull request if you want to add more custom parsers.
+
+# Original README
+
 [![CircleCI](https://circleci.com/gh/postlight/parser.svg?style=svg&circle-token=3026c2b527d3767750e767872d08991aeb4f8f10)](https://circleci.com/gh/postlight/mercury-parser) [![Greenkeeper badge](https://badges.greenkeeper.io/postlight/mercury-parser.svg)](https://greenkeeper.io/) [![Apache License][license-apach-badge]][license-apach] [![MITC License][license-mit-badge]][license-mit]
 [![Gitter chat](https://badges.gitter.im/postlight/mercury.png)](https://gitter.im/postlight/mercury)
 
